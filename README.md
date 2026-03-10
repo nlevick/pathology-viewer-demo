@@ -1,10 +1,8 @@
 # Interactive Digital Pathology Viewer — Demo
 
-![Viewer Preview](viewer-preview.gif)
+[![Viewer Preview](viewer-preview.gif)](viewer-demo.mp4)
 
 Short demo (~60 seconds) of an interactive pathology slide viewer from a digital pathology platform I helped build from greenfield through FDA 510(k) clearance.
-
-<video src="viewer-demo.mp4" controls width="900"></video>
 
 ## Overview
 
