@@ -4,7 +4,7 @@ I led frontend architecture and built the slide viewer for a digital pathology p
 
 ## Slide review and annotation workflow
 
-**1. Open slides from the slide tray.** Open multiple slides to view them side by side, then open a single slide from the tray for a closer look.
+**1. Open slides from the slide tray.** From the slide tray, open multiple slides to view them side by side or open a single slide for a closer look.
 
 ![The full viewer shows six slides in a grid beside the slide tray, then switches to one slide](media/slide-tray.gif)
 
