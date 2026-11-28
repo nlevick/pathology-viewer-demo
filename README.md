@@ -6,27 +6,19 @@ I led frontend architecture and built the slide viewer for a digital pathology p
 
 **1. Open slides from the slide tray.** Open multiple slides to view them side by side, then open a single slide from the tray for a closer look.
 
-![The slide tray opens multiple views side by side, then opens one slide on its own](media/slide-tray.gif)
+![The full viewer shows six slides in a grid beside the slide tray, then switches to one slide](media/slide-tray.gif)
 
-**2. Zoom into the tissue.** Navigate from the whole-slide view to the region of interest.
+**2. Draw an annotation.** Trace the tissue boundary to mark the region of interest.
 
-![The viewer zooms in and centers the region of interest](media/zoom.gif)
+![The full viewer shows the annotation panel before a close-up follows the pointer tracing a blue outline around the tissue](media/annotation.gif)
 
-**3. Draw an annotation.** Trace the tissue boundary to mark the region of interest.
+**3. Refine the annotation.** Retrace part of the lower-left edge to bring the outline closer to the tissue boundary. The viewer updates the measured area when the edit is applied.
 
-![A blue annotation takes shape as the pointer traces the tissue boundary](media/annotation.gif)
+![Close-up of the lower-left edge shifting inward as it is retraced. The measured area changes from 0.319 to 0.317 mm².](media/node-edit.gif)
 
-**4. Refine the annotation.** Drag the white corner node along the lower edge toward the right to adjust the outline.
-
-![Close-up of the white node moving along the bottom of the blue annotation to the lower-right corner](media/node-edit.gif)
-
-**5. Comment on the annotation.** Type a note directly beside the marked region.
+**4. Comment on the annotation.** Type a note directly beside the marked region.
 
 ![“Possible tumor” is typed into the comment field beside the blue annotation](media/annotation-comment.gif)
-
-**6. Zoom back out.** See the edited annotation and its comment in the context of the whole slide.
-
-![The view zooms out to show the whole slide with the edited annotation and comment still in place](media/whole-slide.gif)
 
 ## Viewer architecture
 
