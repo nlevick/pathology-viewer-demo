@@ -1,27 +1,35 @@
 # Digital Pathology Viewer
 
-As a staff frontend engineer, I led frontend architecture and built the slide viewer for a digital pathology platform we took from greenfield through FDA 510(k) clearance. The viewer lets clinicians explore gigabyte-scale slides and annotate tissue in place.
+I led frontend architecture and built the slide viewer for a digital pathology platform we took from greenfield through FDA 510(k) clearance. The viewer lets clinicians explore gigabyte-scale slides and annotate tissue in place.
 
-## How a clinician refines a contour
+## Slide review and annotation workflow
 
-**1. Zoom into the tissue.** Navigate from the whole-slide view to the region of interest.
+**1. Open slides from the slide tray.** Open multiple slides to view them side by side, then open a single slide from the tray for a closer look.
 
-![Magnified tissue with the region of interest centered in the viewport](media/zoom.png)
+![The slide tray opens multiple views side by side, then opens one slide on its own](media/slide-tray.gif)
 
-**2. Draw a contour.** Trace the tissue boundary to mark the region of interest.
+**2. Zoom into the tissue.** Navigate from the whole-slide view to the region of interest.
 
-![Blue contour tracing the boundary of the tissue region](media/annotation.png)
+![The viewer zooms in and centers the region of interest](media/zoom.gif)
 
-**3. Refine the contour.** Drag the white corner node toward the lower-right corner to adjust the outline. The arrows mark the start and end positions.
+**3. Draw an annotation.** Trace the tissue boundary to mark the region of interest.
 
-![Two views of the blue contour at the same magnification. The white node starts along the bottom edge and ends at the lower-right corner.](media/node-edit.png)
+![A blue annotation takes shape as the pointer traces the tissue boundary](media/annotation.gif)
 
-**4. Zoom back out.** See the edited contour in the context of the whole slide.
+**4. Refine the annotation.** Drag the white corner node along the lower edge toward the right to adjust the outline.
 
-![Whole-slide view with the edited blue contour still visible right of center](media/whole-slide.png)
+![Close-up of the white node moving along the bottom of the blue annotation to the lower-right corner](media/node-edit.gif)
+
+**5. Comment on the annotation.** Type a note directly beside the marked region.
+
+![“Possible tumor” is typed into the comment field beside the blue annotation](media/annotation-comment.gif)
+
+**6. Zoom back out.** See the edited annotation and its comment in the context of the whole slide.
+
+![The view zooms out to show the whole slide with the edited annotation and comment still in place](media/whole-slide.gif)
 
 ## Viewer architecture
 
-In the React and TypeScript viewer, OpenSeadragon loaded the slide tiles and handled pan and zoom. A D3/SVG overlay handled contour drawing and node editing, and kept annotations aligned with the tissue as the viewport changed.
+In the React and TypeScript viewer, OpenSeadragon loaded the slide tiles and handled pan and zoom. A D3/SVG overlay handled drawing and node editing, keeping annotations anchored to the same tissue as the viewport changed. The production viewer handled up to 10,000 annotations.
 
-I explored GPU rendering for larger annotation sets while keeping OpenSeadragon navigation in the [OpenSeadragon + deck.gl prototype](https://github.com/nlevick/osd-deckgl-prototype).
+When requirements grew to hundreds of thousands of complex annotations, I explored moving the overlay to the GPU while keeping OpenSeadragon responsible for tiles and navigation. [OpenSeadragon + deck.gl prototype](https://github.com/nlevick/osd-deckgl-prototype)
