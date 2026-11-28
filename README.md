@@ -1,27 +1,27 @@
 # Digital Pathology Viewer
 
-I led frontend architecture and built the slide viewer for a digital pathology platform we took from greenfield through FDA 510(k) clearance. The viewer lets clinicians explore gigabyte-scale slides and annotate tissue in place.
+I led frontend architecture and built the whole-slide digital pathology platform viewer from zero through FDA 510(k)-cleared releases. Clinicians can use it to compare scanned slides from the same case, measure regions of interest, and comment directly on annotations.
 
 ## Slide review and annotation workflow
 
-**1. Open slides from the slide tray.** From the slide tray, open multiple slides to view them side by side or open a single slide for a closer look.
+**1. Open slides.** From the slide tray, open multiple slides to view them side by side or open a single slide for a closer look.
 
 ![The full viewer shows six slides in a grid beside the slide tray, then switches to one slide](media/slide-tray.gif)
 
 **2. Draw an annotation.** Trace the tissue boundary to mark the region of interest.
 
-![The full viewer shows the annotation panel before a close-up follows the pointer tracing a blue outline around the tissue](media/annotation.gif)
+![The pointer draws a blue annotation around the tissue while the annotations panel stays visible on the right](media/annotation.gif)
 
-**3. Refine the annotation.** Retrace part of the lower-left edge to bring the outline closer to the tissue boundary. The viewer updates the measured area when the edit is applied.
+**3. Edit the annotation.** Retrace part of the lower-left edge to bring the outline closer to the tissue boundary. The viewer updates the measured area when the edit is applied.
 
-![Close-up of the lower-left edge shifting inward as it is retraced. The measured area changes from 0.319 to 0.317 mm².](media/node-edit.gif)
+![The pointer retraces the lower-left edge. In the annotations panel, the measured area changes from 0.319 to 0.317 mm².](media/node-edit.gif)
 
 **4. Comment on the annotation.** Type a note directly beside the marked region.
 
-![“Possible tumor” is typed into the comment field beside the blue annotation](media/annotation-comment.gif)
+![A comment is typed beside the blue annotation and appears in its row in the annotations panel](media/annotation-comment.gif)
 
 ## Viewer architecture
 
-In the React and TypeScript viewer, OpenSeadragon loaded the slide tiles and handled pan and zoom. A D3/SVG overlay handled drawing and node editing, keeping annotations anchored to the same tissue as the viewport changed. The production viewer handled up to 10,000 annotations.
+In the React and TypeScript viewer, OpenSeadragon loads the slide tiles and handles pan and zoom. A D3/SVG overlay handles drawing and node editing, keeping annotations anchored to the same tissue as the viewport changed. The production viewer loads up to 10,000 annotations.
 
 When requirements grew to hundreds of thousands of complex annotations, I explored moving the overlay to the GPU while keeping OpenSeadragon responsible for tiles and navigation. [OpenSeadragon + deck.gl prototype](https://github.com/nlevick/osd-deckgl-prototype)
